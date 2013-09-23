@@ -1,1 +1,1 @@
-Glossary
+[Glossary](https://github.com/RaimundSchramm/mentor/wiki/Contents/glossary)
