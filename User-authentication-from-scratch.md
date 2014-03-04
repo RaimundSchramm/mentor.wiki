@@ -7,10 +7,11 @@ describe User do
 end
 ```
 Our spec fails as intended.
-
-...
-
-So we implement a simple solution.
+```
+bundle exec rspec spec/models/user_spec.rb
+path_to_your_app/spec/models/user_spec.rb:3:in `<top (required)>': uninitialized constant User (NameError)
+```
+So we implement a simple solution. We add the User class either in the spec or in its appropriate place, i.e. app/models/user.rb .
 ```ruby
 class User
 end
