@@ -27,3 +27,9 @@ describe 'attributes' do
   end
 end
 ```
+We implement a simple solution in the User class.
+```ruby
+class User
+  attr_accessor :password
+end
+```
