@@ -1,4 +1,4 @@
-First we prepare our spec `path_to_your_app/spec/models/user.rb`. We start with a User model.
+First we prepare our spec in `path_to_your_app/spec/models/user.rb`. We start with a User model.
 ```ruby
 require 'spec_helper'
 
@@ -13,13 +13,22 @@ Our spec fails as intended.
 ```
 path_to_your_app/spec/models/user_spec.rb:3:in `<top (required)>': uninitialized constant User (NameError)
 ```
-So we implement a simple solution. We add the User class either in the spec or in its appropriate place, i.e. app/models/user.rb .
+So we implement a simple solution. We add the User class either in the spec or in its appropriate place, i.e. `path_to_your_app/app/models/user.rb` .
 ```ruby
 class User < ActiveRecord::Base
 end
 ```
 We run our spec. And our spec is green again.
 
+At first we add an example for a valid User object which we incrementally adjust to our needs. Our only requirement for now is that a fresh User object must be valid.
+```ruby
+describe 'valid attributes' do
+  it 'is valid with all necessary attributes set to valid values' do
+    user = User.new
+    expect(user).to be_valid
+  end
+end
+```
 Next we want our User to have a password attribute.
 ```ruby
 describe 'attributes' do
