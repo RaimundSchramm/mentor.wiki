@@ -70,6 +70,11 @@ Next we want any User to be able to update her password. Of course it has to be 
 We start with an additional password_confirmation attribute on creation.
 ```ruby
 describe 'attributes' do
+  it 'has a password' do
+    user = User.new
+    expect(user).to respond_to :password
+  end
+
   it 'has a password confirmation' do
     user = User.new
     expect(user).to respond_to :password_confirmation
@@ -95,13 +100,14 @@ context 'on create' do
   end
 end
 ```
+We implement the validation. We run the spec. We are back to green.
 ```ruby
-context 'on create' do
-  context 'is invalid if' do
-    it 'has no password confirmation' do
-      user = User.new(password_confirmation: '')
-      expect(user).to be_invalid
-    end
-  end
+class User < ActiveRecord::Base
+  attr_accessor :password, :password_confirmation
+
+  validates :password, presence: true
+  validates :password_confirmation, presence: true
 end
+```
+```ruby
 ```
