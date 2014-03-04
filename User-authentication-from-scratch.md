@@ -57,8 +57,7 @@ Our spec fails as intended.
    Failure/Error: expect(user).to be_invalid
      expected invalid? to return true, got false
 ```
-We implement our first validation.
-
+We implement our first validation. And we're back to green.
 ```ruby
 class User < ActiveRecord::Base
   attr_accessor :password
@@ -66,6 +65,43 @@ class User < ActiveRecord::Base
   validates :password, presence: true
 end
 ```
+Next we want any User to be able to update her password. Of course it has to be validated as well. We already have that behaviour implemented. But it would be nice that any further attributes, i.e. an email should be updateable without entering a password everytime. So we have two concurring requirements. Furthermore it is best practice to confirm a password to avoid any typos.
 
+We start with an additional password_confirmation attribute on creation.
 ```ruby
+describe 'attributes' do
+  it 'has a password confirmation' do
+    user = User.new
+    expect(user).to respond_to :password_confirmation
+  end
+end
+```
+Run. Fail. Yay. Implement. Run. Yay.
+```ruby
+class User < ActiveRecord::Base
+  attr_accessor :password, :password_confirmation
+
+  validates :password, presence: true
+end
+```
+Next like for password, we want password_confirmation to be present on creation.
+```ruby
+context 'on create' do
+  context 'is invalid if' do
+    it 'has no password confirmation' do
+      user = User.new(password_confirmation: '')
+      expect(user).to be_invalid
+    end
+  end
+end
+```
+```ruby
+context 'on create' do
+  context 'is invalid if' do
+    it 'has no password confirmation' do
+      user = User.new(password_confirmation: '')
+      expect(user).to be_invalid
+    end
+  end
+end
 ```
