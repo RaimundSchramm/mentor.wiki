@@ -1,14 +1,16 @@
-First we prepare our spec. We start with a User model.
-
+First we prepare our spec `path_to_your_app/spec/models/user.rb`. We start with a User model.
 ```ruby
 require 'spec_helper'
 
 describe User do
 end
 ```
-Our spec fails as intended.
+We run our spec.
 ```
 bundle exec rspec spec/models/user_spec.rb
+```
+Our spec fails as intended.
+```
 path_to_your_app/spec/models/user_spec.rb:3:in `<top (required)>': uninitialized constant User (NameError)
 ```
 So we implement a simple solution. We add the User class either in the spec or in its appropriate place, i.e. app/models/user.rb .
@@ -16,7 +18,7 @@ So we implement a simple solution. We add the User class either in the spec or i
 class User < ActiveRecord::Base
 end
 ```
-And our spec is green again.
+We run our spec. And our spec is green again.
 
 Next we want our User to have a password attribute.
 ```ruby
