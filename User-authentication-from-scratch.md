@@ -1,3 +1,4 @@
+####Step 1 - How to begin
 First we prepare our spec in `path_to_your_app/spec/models/user_spec.rb`. We start with a User model.
 ```ruby
 require 'spec_helper'
@@ -19,7 +20,7 @@ class User < ActiveRecord::Base
 end
 ```
 We run our spec. And our spec is green again.
-
+####Step 2 - Testing for a valid User
 At first we add an example for a valid User object which we incrementally adjust to our needs. Our only requirement for now is that a fresh User object must be valid.
 ```ruby
 describe 'valid attributes' do
