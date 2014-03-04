@@ -57,3 +57,15 @@ Our spec fails as intended.
    Failure/Error: expect(user).to be_invalid
      expected invalid? to return true, got false
 ```
+We implement our first validation.
+
+```ruby
+class User < ActiveRecord::Base
+  attr_accessor :password
+
+  validates :password, presence: true
+end
+```
+
+```ruby
+```
