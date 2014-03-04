@@ -1,4 +1,4 @@
-First we prepare our spec in `path_to_your_app/spec/models/user.rb`. We start with a User model.
+First we prepare our spec in `path_to_your_app/spec/models/user_spec.rb`. We start with a User model.
 ```ruby
 require 'spec_helper'
 
