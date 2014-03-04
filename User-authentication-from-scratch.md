@@ -29,22 +29,29 @@ describe 'valid attributes' do
   end
 end
 ```
-Next we want our User to have a password attribute.
+Next we want our User to have a password attribute. We can put it into its own context but this is only a matter of taste or best practice.
 ```ruby
-describe 'attributes' do
-  it 'has a password' do
-    user = User.new
-    expect(user).to respond_to :password
+context 'attributes' do
+  describe 'password' do
+    it 'returns a password' do
+      user = User.new
+      expect(user).to respond_to :password
+    end
+
+    it 'sets a password' do
+      user = User.new
+      expect(user).to respond_to :password=
+    end
   end
 end
 ```
-We implement a simple solution in the User class.
+We implement a simple solution in the User class. As we want to get and set passwords we use Ruby attr_accessor for getter and setter methods.
 ```ruby
 class User < ActiveRecord::Base
   attr_accessor :password
 end
 ```
-And we're back to green.
+We run the spec. And we're back to green.
 
 Next we want our User to be invalid if it has a blank password, that means if it is nil or an empty String.
 We are going to request the creation of a User so our validation has to trigger after User is instantiated in the controller action and before it is saved to the database.
