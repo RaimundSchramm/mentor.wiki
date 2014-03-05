@@ -120,7 +120,7 @@ Of course, our spec fails because we already implemented validation on a blank p
 
 ```ruby
 class User < ActiveRecord::Base
-  attr_accessor :password#, :password_digest
+  attr_accessor :password
 
   validates :password, presence: true, on: :create
 end
