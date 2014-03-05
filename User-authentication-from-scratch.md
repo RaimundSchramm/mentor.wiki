@@ -55,7 +55,7 @@ class User < ActiveRecord::Base
 end
 ```
 We run the spec. And we're back to green.
-
+####Step 4 - Adding validation on password
 Next we want our User to be invalid if it has a blank password, that means if it is nil or an empty String.
 We are going to request the creation of a User so our validation has to trigger after User is instantiated in the controller action and before it is saved to the database.
 
