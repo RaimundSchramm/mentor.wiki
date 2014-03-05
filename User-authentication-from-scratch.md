@@ -99,7 +99,25 @@ end
 ```
 And we should be back on green.
 ####Step 5 - Validating password while updating a User
-Next we want any User to be able to update her password. Of course it has to be validated as well. We already have that behaviour implemented. But it would be nice that any further attributes, i.e. an email should be updateable without entering a password everytime. So we have two concurring requirements. Furthermore it is best practice to confirm a password to avoid any typos.
+Next we want any User to be able to update her password. Of course it has to be validated as well. We already have that behaviour implemented. But we want it to behave different.
+
+Because we are in a Model spec we have to find a way to distinguish between creating and updating a User.
+
+There may be unexplored and better ways. Let's start to assume a user being updated by creating one and setting its password right after it has been saved successfully.
+
+```ruby
+context 'on update' do
+  context 'is valid if' do
+    it 'has no password' do
+      user = User.create(password: 'secret')
+      user.password = ''
+      expect(user).to be_valid
+    end
+  end
+end
+```
+####Step 6 - Add a password confirmation
+But it would be nice that any further attributes, i.e. an email should be updateable without entering a password everytime. So we have two concurring requirements. Furthermore it is best practice to confirm a password to avoid any typos.
 
 We start with an additional password_confirmation attribute on creation.
 ```ruby
