@@ -78,7 +78,7 @@ Our spec fails as intended.
    Failure/Error: expect(user).to be_invalid
      expected invalid? to return true, got false
 ```
-We implement our first validation. And we're back to green.
+We implement our first validation.
 ```ruby
 class User < ActiveRecord::Base
   attr_accessor :password
@@ -86,6 +86,19 @@ class User < ActiveRecord::Base
   validates :password, presence: true
 end
 ```
+And we're back to...red?! D'oh!
+Of course this is our valid User spec because a User with a blank password is no longer valid.
+So we update this example.
+```ruby
+describe 'is valid if' do
+  it 'has all necessary attributes set to valid values' do
+    user = User.new(password: 'secret')
+    expect(user).to be_valid
+  end
+end
+```
+And we should be back on green.
+####Step 5 - Validating password while updating a User
 Next we want any User to be able to update her password. Of course it has to be validated as well. We already have that behaviour implemented. But it would be nice that any further attributes, i.e. an email should be updateable without entering a password everytime. So we have two concurring requirements. Furthermore it is best practice to confirm a password to avoid any typos.
 
 We start with an additional password_confirmation attribute on creation.
