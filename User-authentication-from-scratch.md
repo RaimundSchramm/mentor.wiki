@@ -116,6 +116,32 @@ context 'on update' do
   end
 end
 ```
+Of course, our spec fails because we already implemented validation on a blank password. So how do we keep validation on create and reenable a blank password on update? We use the :on option of ActiveRecord::Validations.
+
+```ruby
+class User < ActiveRecord::Base
+  attr_accessor :password#, :password_digest
+
+  validates :password, presence: true, on: :create
+end
+```
+Our spec is green. But now we have a problem. On each update submitting no password results in an empty new password because there is no validation. Hm, let's try something else.
+
+We use the validation as we don't need it right now. But we make sure that an empty password doesn't overwrite the recent password by accident. So we overwrite the password setter to keep the password in case of a blank password and set it else.
+```ruby
+class User < ActiveRecord::Base
+  attr_accessor :password
+
+  validates :password, presence: true, on: :create
+
+  def password=(unencrypted_password)
+    unless unencrypted_password.blank?
+      @password = unencrypted_password
+    end
+  end
+end
+```
+
 ####Step 6 - Add a password confirmation
 But it would be nice that any further attributes, i.e. an email should be updateable without entering a password everytime. So we have two concurring requirements. Furthermore it is best practice to confirm a password to avoid any typos.
 
