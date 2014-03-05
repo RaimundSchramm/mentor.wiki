@@ -30,6 +30,8 @@ describe 'valid attributes' do
   end
 end
 ```
+Of course our spec runs green as any ActiveRecord object without validations is supposed to be valid.
+####Step 3 - Adding a password attribute
 Next we want our User to have a password attribute. We can put it into its own context but this is only a matter of taste or best practice.
 ```ruby
 context 'attributes' do
