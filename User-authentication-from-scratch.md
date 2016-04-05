@@ -1,3 +1,21 @@
+First, as a User I want to be able to sign up. Usually I am on the home page and click on a link to visit the sign-up-page.
+
+```ruby
+feature 'Signup' do
+
+  background do
+    visit root_path
+  end
+
+  scenario 'Creating a new User account' do
+    click_on 'Sign up'
+    page.must_have_content 'Sign up'
+  end
+end
+```
+
+-
+
 ####Step 1 - How to begin
 First we prepare our spec in `path_to_your_app/spec/models/user_spec.rb`. We start with a User model.
 ```ruby
